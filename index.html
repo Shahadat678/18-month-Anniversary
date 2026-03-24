@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: url('your-image.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Overlay */
+.overlay {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    text-align: center;
+    color: white;
+}
+
+/* Text */
+h1 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+}
+
+#message {
+    font-size: 1.2em;
+    line-height: 1.6;
+    min-height: 120px;
+}
+
+/* Button */
+.music-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Heart animation */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="overlay">
+    <h1>Happy Anniversary 💖</h1>
+    <p id="message"></p>
+
+    <button class="music-btn" onclick="toggleMusic()">Play Music 🎵</button>
+</div>
+
+<!-- Music -->
+<audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== Typing Effect =====
+const text = `My Dear Wife ❤️,
+
+Every day with you feels like a dream come true.
+You are my happiness, my peace, and my forever.
+
+Thank you for filling my life with love and smiles.
+Happy Anniversary 💖
+
+Forever Yours,
+Your Husband ❤️`;
+
+let i = 0;
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+// ===== Music Control =====
+const music = document.getElementById("bg-music");
+let isPlaying = false;
+
+function toggleMusic() {
+    if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        event.target.innerText = "Play Music 🎵";
+    } else {
+        music.play();
+        isPlaying = true;
+        event.target.innerText = "Pause Music ⏸️";
+    }
+}
+
+// ===== Falling Hearts =====
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+// Auto play on first click (mobile friendly)
+document.body.addEventListener("click", () => {
+    if (!isPlaying) {
+        music.play();
+        isPlaying = true;
+    }
+});
+</script>
+
+</body>
+</html>
